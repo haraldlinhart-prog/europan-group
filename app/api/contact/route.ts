@@ -65,7 +65,7 @@ export async function POST(req: NextRequest) {
   // Gibberish-Bot-Erkennung (kurze Zufallsstrings) — silent success wie Honeypot
   if (isGibberish(message) || isGibberish(name) || BLOCKED_EMAILS.has(normalizeEmail(email)) || isAdSpam(name, [message, name, email].join(' '))) { return NextResponse.json({ ok: true }); }
     if (body.website) return NextResponse.json({ ok: true })
-    if (typeof elapsed === 'number' && elapsed < 2000) return NextResponse.json({ ok: true })
+    if (typeof elapsed !== 'number' || elapsed < 3000) return NextResponse.json({ ok: true })
     if (!name || !email || !message) return NextResponse.json({ error: 'Missing fields' }, { status: 400 })
     const noSpaces = String(message).replace(/\s/g, '')
     if (noSpaces.length > 60 && noSpaces.length === String(message).length) return NextResponse.json({ ok: true })
